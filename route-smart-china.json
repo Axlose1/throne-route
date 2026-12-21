@@ -5,11 +5,39 @@
   "default_outbound": "proxy",
   "rules": [
     {
-      "name": "局域网直连",
+      "name": "局域网IP直连",
       "type": "custom",
       "action": "route",
       "outbound": "direct",
       "ip_is_private": true
+    },
+    {
+      "name": "局域网域名直连",
+      "type": "custom",
+      "action": "route",
+      "outbound": "direct",
+      "rule_set": [
+        "geosite-private"
+      ]
+    },
+    {
+      "name": "NTP 时间同步直连",
+      "type": "custom",
+      "action": "route",
+      "outbound": "direct",
+      "network": "udp",
+      "port": [
+        123
+      ]
+    },
+    {
+      "name": "拦截 QUIC（强制走 TCP）",
+      "type": "custom",
+      "action": "reject",
+      "network": "udp",
+      "port": [
+        443
+      ]
     },
     {
       "name": "拦截广告",
@@ -26,6 +54,17 @@
       "outbound": "proxy",
       "rule_set": [
         "geosite-category-anticensorship"
+      ]
+    },
+    {
+      "name": "国内域名后缀直连",
+      "type": "custom",
+      "action": "route",
+      "outbound": "direct",
+      "domain_suffix": [
+        "cn",
+        "xn--fiqs8s",
+        "xn--fiqz9s"
       ]
     },
     {
