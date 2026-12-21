@@ -48,12 +48,96 @@
       ]
     },
     {
+      "name": "国内分类站点直连",
+      "type": "custom",
+      "action": "route",
+      "outbound": "direct",
+      "rule_set": [
+        "geosite-category-entertainment-cn",
+        "geosite-category-games-cn",
+        "geosite-category-ai-cn",
+        "geosite-category-dev-cn",
+        "geosite-category-social-media-cn",
+        "geosite-category-game-accelerator-cn",
+        "geosite-bilibili",
+        "geosite-bilibili-cdn"
+      ]
+    },
+    {
       "name": "被墙站点强制代理",
       "type": "custom",
       "action": "route",
       "outbound": "proxy",
       "rule_set": [
         "geosite-category-anticensorship"
+      ]
+    },
+    {
+      "name": "AI 服务代理",
+      "type": "custom",
+      "action": "route",
+      "outbound": "proxy",
+      "rule_set": [
+        "geosite-openai",
+        "geosite-anthropic",
+        "geosite-google-gemini",
+        "geosite-category-ai-chat-!cn",
+        "geosite-category-ai-!cn"
+      ]
+    },
+    {
+      "name": "流媒体代理",
+      "type": "custom",
+      "action": "route",
+      "outbound": "proxy",
+      "rule_set": [
+        "geosite-youtube",
+        "geosite-netflix",
+        "geoip-netflix",
+        "geosite-disney",
+        "geosite-spotify",
+        "geosite-hbo",
+        "geosite-primevideo",
+        "geosite-twitch",
+        "geosite-bahamut",
+        "geosite-tiktok"
+      ]
+    },
+    {
+      "name": "社交通讯代理",
+      "type": "custom",
+      "action": "route",
+      "outbound": "proxy",
+      "rule_set": [
+        "geosite-telegram",
+        "geoip-telegram",
+        "geosite-discord",
+        "geosite-whatsapp",
+        "geosite-category-social-media-!cn"
+      ]
+    },
+    {
+      "name": "海外游戏平台代理",
+      "type": "custom",
+      "action": "route",
+      "outbound": "proxy",
+      "rule_set": [
+        "geosite-steam",
+        "geosite-epicgames",
+        "geosite-category-games-!cn"
+      ]
+    },
+    {
+      "name": "开发者工具代理",
+      "type": "custom",
+      "action": "route",
+      "outbound": "proxy",
+      "rule_set": [
+        "geosite-category-dev",
+        "geosite-github",
+        "geosite-github-copilot",
+        "geosite-docker",
+        "geosite-npmjs"
       ]
     },
     {
