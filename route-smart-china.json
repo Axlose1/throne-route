@@ -1,0 +1,51 @@
+{
+  "kind": "throne-route-profile",
+  "v": 1,
+  "name": "智能分流·国内直连（推荐）",
+  "default_outbound": "proxy",
+  "rules": [
+    {
+      "name": "局域网直连",
+      "type": "custom",
+      "action": "route",
+      "outbound": "direct",
+      "ip_is_private": true
+    },
+    {
+      "name": "拦截广告",
+      "type": "custom",
+      "action": "reject",
+      "rule_set": [
+        "geosite-category-ads-all"
+      ]
+    },
+    {
+      "name": "被墙站点强制代理",
+      "type": "custom",
+      "action": "route",
+      "outbound": "proxy",
+      "rule_set": [
+        "geosite-category-anticensorship"
+      ]
+    },
+    {
+      "name": "国内域名直连",
+      "type": "custom",
+      "action": "route",
+      "outbound": "direct",
+      "rule_set": [
+        "geosite-cn",
+        "geosite-geolocation-cn"
+      ]
+    },
+    {
+      "name": "国内IP直连",
+      "type": "custom",
+      "action": "route",
+      "outbound": "direct",
+      "rule_set": [
+        "geoip-cn"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "kind": "throne-route-profile",
+  "v": 1,
+  "name": "极简省流量·仅外网代理",
+  "default_outbound": "direct",
+  "rules": [
+    {
+      "name": "局域网直连",
+      "type": "custom",
+      "action": "route",
+      "outbound": "direct",
+      "ip_is_private": true
+    },
+    {
+      "name": "拦截广告",
+      "type": "custom",
+      "action": "reject",
+      "rule_set": [
+        "geosite-category-ads-all"
+      ]
+    },
+    {
+      "name": "被墙站点代理",
+      "type": "custom",
+      "action": "route",
+      "outbound": "proxy",
+      "rule_set": [
+        "geosite-category-anticensorship"
+      ]
+    },
+    {
+      "name": "海外站点代理",
+      "type": "custom",
+      "action": "route",
+      "outbound": "proxy",
+      "rule_set": [
+        "geosite-geolocation-!cn"
+      ]
+    }
+  ]
+}
