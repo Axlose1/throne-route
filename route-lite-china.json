@@ -57,12 +57,13 @@
       ]
     },
     {
-      "name": "Telegram IP 代理",
+      "name": "Telegram / Netflix IP 代理",
       "type": "custom",
       "action": "route",
       "outbound": "proxy",
       "rule_set": [
-        "geoip-telegram"
+        "geoip-telegram",
+        "geoip-netflix"
       ]
     }
   ]

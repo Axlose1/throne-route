@@ -59,6 +59,24 @@
       ]
     },
     {
+      "name": "海外流媒体强制代理",
+      "type": "custom",
+      "action": "route",
+      "outbound": "proxy",
+      "rule_set": [
+        "geosite-youtube",
+        "geosite-netflix",
+        "geosite-spotify",
+        "geosite-disney",
+        "geosite-tiktok",
+        "geosite-twitch",
+        "geosite-hbo",
+        "geosite-primevideo",
+        "geosite-bahamut",
+        "geoip-netflix"
+      ]
+    },
+    {
       "name": "国内域名后缀直连",
       "type": "custom",
       "action": "route",
