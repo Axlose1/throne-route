@@ -57,13 +57,33 @@
       ]
     },
     {
-      "name": "Telegram / Netflix IP 代理",
+      "name": "Emby / Telegram / Netflix 代理",
       "type": "custom",
       "action": "route",
       "outbound": "proxy",
       "rule_set": [
+        "geosite-category-emby",
         "geoip-telegram",
         "geoip-netflix"
+      ]
+    },
+    {
+      "name": "自建/免费域名代理",
+      "type": "custom",
+      "action": "route",
+      "outbound": "proxy",
+      "domain_suffix": [
+        "eu.org",
+        "pp.ua",
+        "us.kg",
+        "dpdns.org",
+        "onrender.com",
+        "railway.app",
+        "deno.dev",
+        "replit.app",
+        "replit.dev",
+        "glitch.me",
+        "surge.sh"
       ]
     }
   ]
